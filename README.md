@@ -141,11 +141,13 @@ Source: [`transformer-signlang/results/evaluation_report.json`](./transformer-si
 
 | Metric | Value |
 |--------|-------|
-| Test accuracy | **76.96%** (`0.7696`) |
+| Test accuracy (preprocessed keypoints) | **76.96%** (`0.7696`) |
 | Macro F1 | 0.762 |
 | Weighted F1 | 0.764 |
 | Classes | 226 (AUTSL) |
 | Test samples (support sum) | 3,742 |
+
+**Evaluation vs. raw-video inference gap:** The **76.96%** accuracy above is measured by `evaluate.py` on preprocessed `.npy` keypoint sequences. When the same 3,742 test videos are passed through the end-to-end raw-video inference path, accuracy drops to **52.97%** (1,982 / 3,742) due to keypoint-extraction / preprocessing mismatch and overfitting from epoch 78; see [`transformer-signlang/Docs/NIHAI_RAPOR.md`](./transformer-signlang/Docs/NIHAI_RAPOR.md) for the full breakdown.
 
 Supporting plots/CSVs live under [`transformer-signlang/results/`](./transformer-signlang/results/).
 
